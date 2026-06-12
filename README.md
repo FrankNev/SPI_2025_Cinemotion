@@ -9,8 +9,8 @@
 
 **Cinemotion** 🎬 es un sistema de escritorio desarrollado en Java que resuelve dos problemas centrales de la empresa:
 
-- **Para los clientes**: elimina las largas filas permitiéndoles consultar la cartelera y comprar entradas de forma autónoma.
-- **Para los empleados**: automatiza la gestión de películas y funciones, reduciendo tareas manuales y errores.
+- **Para los clientes**: elimina las largas filas, y los tiempos de espera asociados a ellas, permitiéndoles consultar la cartelera y comprar entradas de forma autónoma.
+- **Para los empleados**: moderniza la gestión de películas y funciones, automatizando tareas redundantes como el control manual de ocupación y la disposición manual de películas y funciones en cartelera.
 
 El sistema diferencia entre dos tipos de usuario (Cliente y Administrador) y adapta la interfaz según el rol detectado al iniciar sesión.
 
@@ -20,17 +20,16 @@ El sistema diferencia entre dos tipos de usuario (Cliente y Administrador) y ada
 
 ### Cliente
 - Registro con nombre de usuario y contraseña
-- Inicio de sesión
 - Consulta de cartelera con pósters de películas
 - Selección de película, fecha, formato (2D / 3D / XD) y horario
 - Visualización de disponibilidad de funciones en tiempo real
 - Resumen de compra con cálculo de total
 - Confirmación o cancelación de la compra
+- La ocupación se actualiza automáticamente con cada compra confirmada
 
 ### ️Administrador (Encargado de Cartelera)
 - Acceso a todas las funciones del cliente
 - Alta, modificación y baja de películas
-- La ocupación se actualiza automáticamente con cada compra confirmada
 
 ---
 
@@ -92,7 +91,7 @@ src/main/
 
 - **Java JDK 17** o superior
 - **Apache NetBeans** (recomendado) o cualquier IDE compatible con Maven
-- **MySQL Server** corriendo localmente
+- **MySQL Server** corriendo localmente (O en la nube si prefiere configurarlo)
 - **Maven** (incluido en NetBeans)
 
 ---
@@ -141,7 +140,7 @@ DB_PASSWORD=tu_contraseña
 Desde **Apache NetBeans**:
 1. Abrir el proyecto (`File → Open Project`)
 2. Click derecho sobre el proyecto → `Clean and Build`
-3. Click en `Run` (▶️)
+3. Click en `Run` 
 
 Desde **línea de comandos**:
 ```bash
@@ -163,7 +162,7 @@ Los siguientes usuarios se insertan automáticamente al ejecutar el script SQL:
 
 ## ️Estructura de la base de datos
 
-El sistema utiliza 6 tablas relacionadas:
+El sistema utiliza 5 tablas relacionadas y 1 tabla independiente:
 
 ```
 Pelicula ──< Funcion ──< FuncionHorario >── Formato
@@ -176,7 +175,7 @@ Usuario (tabla independiente)
 - **Formato**: tipo de proyección (2D, 3D, XD) y precio de entrada
 - **Horario**: horario concreto de inicio
 - **FuncionHorario**: evento concreto de proyección (combinación de función, formato y horario) con ocupación y disponibilidad
-- **Usuario**: cuentas de clientes y administradores
+- **Usuario**: datos de clientes y administradores
 
 ---
 
